@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinician Search Engine - Andor Health</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Andor Health Logo" class="logo">
+                <h1>Clinician Search Engine</h1>
+            </div>
+            <p>Upload clinical documents and ask medical questions</p>
+        </header>
+
+        <div class="main-content">
+            <section class="combined-section">
+                <div class="upload-section-inner">
+                    <h2>Upload Clinical Documents</h2>
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">+</div>
+                        <p>Drag and drop files here or click to browse</p>
+                        <p class="file-types">Supported: PDF, TXT, DOC, DOCX, MD</p>
+                        <p class="file-types">You can upload multiple files at once</p>
+                        <input type="file" id="fileInput" accept=".pdf,.txt,.doc,.docx,.md" multiple style="display: none;">
+                    </div>
+                    <div id="uploadStatus"></div>
+                    <div id="uploadedFilesContainer" class="uploaded-files-container" style="display: none;">
+                        <div class="uploaded-files-header" onclick="toggleFilesList()">
+                            <span id="uploadedFilesCount">0 files uploaded</span>
+                            <span class="toggle-icon" id="toggleIcon">▼</span>
+                        </div>
+                        <div id="uploadedFiles" class="uploaded-files-list"></div>
+                    </div>
+                </div>
+
+                <div class="query-section-inner">
+                    <h2>Ask questions here</h2>
+                    <div class="query-input">
+                        <textarea id="questionInput" placeholder="Example: Who has diabetes? Who qualifies for drug trial X based on condition Y?"></textarea>
+                        <button id="askButton" onclick="askQuestion()">Ask Question</button>
+                    </div>
+                    <div id="queryStatus"></div>
+                    <div id="answerSection" class="answer-section" style="display: none;">
+                        <h3>Answer</h3>
+                        <div id="answerContent"></div>
+                        <div id="citationsSection" class="citations-section"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
